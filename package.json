@@ -13,7 +13,9 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:demo": "tsc -b && vite build --config vite.demo.config.ts",
+    "dev:demo": "vite --config vite.demo.config.ts --open /demo.html"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.7",

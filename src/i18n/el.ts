@@ -235,6 +235,8 @@ export const el: Messages = {
   "venues.sort.rating": "Καλύτερη βαθμολογία",
   "venues.sort.lowest_rating": "Χαμηλότερη βαθμολογία",
   "venues.noRatings": "Χωρίς βαθμολογίες",
+  "venues.oneField": "1 γήπεδο",
+  "venues.fieldCount": "{n} γήπεδα",
   "venues.website": "Ιστότοπος",
   "venues.phone": "Τηλέφωνο",
   "venues.cancellation": "Ακύρωση",

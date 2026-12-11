@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { RouterProvider } from "react-router";
 
 import { ApiError } from "@/api/client";
@@ -9,7 +9,7 @@ import { Toaster } from "@/components/Toast/Toaster";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { ThemeProvider } from "@/theme/ThemeProvider";
 
-import { createRouter } from "./router";
+import { createRouter as createBrowserAppRouter } from "./router";
 
 function createQueryClient() {
   return new QueryClient({
@@ -25,7 +25,13 @@ function createQueryClient() {
   });
 }
 
-export function App() {
+interface AppProps {
+  /** The browser router by default; the preview passes an in-memory one. */
+  createRouter?: typeof createBrowserAppRouter;
+  children?: ReactNode;
+}
+
+export function App({ createRouter = createBrowserAppRouter, children }: AppProps) {
   const [queryClient] = useState(createQueryClient);
   const [router] = useState(createRouter);
   return (
@@ -36,6 +42,7 @@ export function App() {
             <SessionProvider>
               <StepUpProvider>
                 <RouterProvider router={router} />
+                {children}
               </StepUpProvider>
             </SessionProvider>
           </Toaster>

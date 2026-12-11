@@ -233,6 +233,8 @@ export const en = {
   "venues.sort.rating": "Best rated",
   "venues.sort.lowest_rating": "Lowest rated",
   "venues.noRatings": "No ratings",
+  "venues.oneField": "1 field",
+  "venues.fieldCount": "{n} fields",
   "venues.website": "Website",
   "venues.phone": "Phone",
   "venues.cancellation": "Cancellation",

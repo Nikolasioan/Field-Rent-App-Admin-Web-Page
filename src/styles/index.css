@@ -3,12 +3,12 @@
 /* Dark mode follows the .dark class on <html> (set by the theme switch, defaulting to the system). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@font-face { font-family: "Inter"; src: url("/fonts/inter_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("/fonts/inter_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("/fonts/inter_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("/fonts/inter_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Commissioner"; src: url("/fonts/commissioner_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Commissioner"; src: url("/fonts/commissioner_extrabold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Commissioner"; src: url("../assets/fonts/commissioner_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Commissioner"; src: url("../assets/fonts/commissioner_extrabold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;

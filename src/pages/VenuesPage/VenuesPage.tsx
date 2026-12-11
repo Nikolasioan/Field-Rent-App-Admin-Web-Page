@@ -64,7 +64,9 @@ export function VenuesPage() {
           {venue.sports.map((sport) => (
             <SportBadge key={sport} sport={sport} />
           ))}
-          <span className="text-xs text-fg-subtle">{formatNumber(venue.field_count, locale)} {t("venues.fields").toLowerCase()}</span>
+          <span className="text-xs text-fg-subtle">
+            {venue.field_count === 1 ? t("venues.oneField") : t("venues.fieldCount", { n: formatNumber(venue.field_count, locale) })}
+          </span>
         </div>
       ),
     },
