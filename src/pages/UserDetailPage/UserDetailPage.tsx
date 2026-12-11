@@ -8,6 +8,7 @@ import { useSession } from "@/auth/SessionProvider";
 import { useAdminAction } from "@/auth/useAdminAction";
 import { ActionDialog } from "@/components/ActionDialog/ActionDialog";
 import { AuditLink } from "@/components/AuditLink/AuditLink";
+import { Avatar } from "@/components/Avatar/Avatar";
 import { Badge } from "@/components/Badge/Badge";
 import { Banner } from "@/components/Banner/Banner";
 import { useBookingColumns } from "@/components/BookingTable/useBookingColumns";
@@ -64,6 +65,7 @@ function UserView({ user }: { user: UserDetail }) {
     <>
       <PageHeader
         back={{ to: "/users", label: t("users.title") }}
+        leading={<Avatar name={user.full_name} size="lg" />}
         title={user.full_name}
         subtitle={user.email}
         meta={

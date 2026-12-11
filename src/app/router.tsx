@@ -7,6 +7,7 @@ import { AuditPage } from "@/pages/AuditPage/AuditPage";
 import { BookingDetailPage } from "@/pages/BookingDetailPage/BookingDetailPage";
 import { BookingsPage } from "@/pages/BookingsPage/BookingsPage";
 import { DashboardPage } from "@/pages/DashboardPage/DashboardPage";
+import { GrowthPage } from "@/pages/GrowthPage/GrowthPage";
 import { LeagueDetailPage } from "@/pages/LeagueDetailPage/LeagueDetailPage";
 import { LeaguesPage } from "@/pages/LeaguesPage/LeaguesPage";
 import { LoginPage } from "@/pages/LoginPage/LoginPage";
@@ -32,6 +33,7 @@ export const routes: RouteObject[] = [
     ),
     children: [
       { index: true, element: <DashboardPage /> },
+      { path: "growth", element: <GrowthPage /> },
       { path: "users", element: <UsersPage /> },
       { path: "users/:id", element: <UserDetailPage /> },
       { path: "venues", element: <VenuesPage /> },

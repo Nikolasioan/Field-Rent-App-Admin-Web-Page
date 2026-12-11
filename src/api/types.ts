@@ -370,3 +370,46 @@ export interface AuditEntry {
   user_agent: string | null;
   request_id: string | null;
 }
+
+// --- Growth --------------------------------------------------------------------------------------
+
+export interface DayNumbers {
+  signed_up: number;
+  active_users: number;
+  returning_users: number;
+  bookings: number;
+  booked_value_cents: number;
+  first_bookings: number;
+}
+
+export interface Growth {
+  days: number;
+  timezone: string;
+  currency: string;
+  today: DayNumbers;
+  yesterday: DayNumbers;
+  active: { daily: number; weekly: number; monthly: number; stickiness_percent: number };
+  activity: { day: IsoDate; new_users: number; returning_users: number }[];
+  activation: { signed_up: number; booked_in_first_week: number; percent: number };
+  sign_up_methods: { method: "email" | "google" | "facebook"; users: number }[];
+  retention: { week_start: IsoDate; users: number; weeks: number[] }[];
+  bookers: {
+    bookers: number;
+    repeat_bookers: number;
+    repeat_percent: number;
+    returning_bookers: number;
+    bookings_per_booker: number;
+  };
+  health: {
+    bookings: number;
+    cancelled_by_player: number;
+    cancelled_by_venue: number;
+    cancelled_by_platform: number;
+    cancellation_percent: number;
+    no_show_percent: number;
+    venues_with_bookings: number;
+    live_venues: number;
+  };
+  peak_hours: { weekday: number; hour: number; bookings: number }[];
+  cities: { city: string; venues: number; bookings: number; booked_value_cents: number }[];
+}

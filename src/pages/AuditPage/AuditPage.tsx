@@ -5,13 +5,14 @@ import { auditApi } from "@/api/endpoints/audit";
 import type { AuditEntry } from "@/api/types";
 import { Badge } from "@/components/Badge/Badge";
 import type { Column } from "@/components/DataTable/DataTable";
-import { TextField } from "@/components/FormField/FormField";
+import { DateRangeFilter } from "@/components/DateRangeFilter/DateRangeFilter";
+import { FilterSelect } from "@/components/FilterSelect/FilterSelect";
 import { ListView } from "@/components/ListView/ListView";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { SearchInput } from "@/components/SearchInput/SearchInput";
-import { Select } from "@/components/Select/Select";
 import { useListParams } from "@/hooks/useListParams";
 import { useOptions } from "@/hooks/useOptions";
+import { useLinkedFilterChips } from "@/hooks/useLinkedFilterChips";
 import { useI18n } from "@/i18n/I18nProvider";
 import { formatDateTime } from "@/lib/format";
 
@@ -25,6 +26,7 @@ export function AuditPage() {
   const { t, locale, label } = useI18n();
   const options = useOptions();
   const list = useListParams(FILTERS, 50);
+  const chips = useLinkedFilterChips(list.values, list.set);
   const [selected, setSelected] = useState<AuditEntry | null>(null);
 
   const query = useQuery({
@@ -72,34 +74,27 @@ export function AuditPage() {
     <>
       <PageHeader title={t("audit.title")} subtitle={t("audit.subtitle")} />
       <ListView
+        search={
+          <SearchInput
+            value={list.values.q}
+            onChange={(value) => list.set("q", value)}
+            placeholder={t("audit.search")}
+          />
+        }
+        chips={chips}
         toolbar={
           <>
-            <SearchInput
-              value={list.values.q}
-              onChange={(value) => list.set("q", value)}
-              placeholder={t("audit.search")}
-              className="min-w-60 flex-1"
-            />
-            <Select
+            <FilterSelect
               label={t("audit.category")}
               value={list.values.action}
               onChange={(value) => list.set("action", value)}
               options={options("audit.category", CATEGORIES)}
             />
-            <TextField
-              type="date"
-              label={t("common.from")}
-              value={list.values.date_from}
-              onChange={(event) => list.set("date_from", event.target.value)}
-              wrapperClassName="w-40"
-            />
-            <TextField
-              type="date"
-              label={t("common.to")}
-              value={list.values.date_to}
-              min={list.values.date_from || undefined}
-              onChange={(event) => list.set("date_to", event.target.value)}
-              wrapperClassName="w-40"
+            <DateRangeFilter
+              label={t("common.date")}
+              from={list.values.date_from}
+              to={list.values.date_to}
+              onChange={(from, to) => list.setMany({ date_from: from, date_to: to })}
             />
           </>
         }

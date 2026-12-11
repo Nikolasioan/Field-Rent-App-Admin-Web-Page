@@ -11,12 +11,14 @@ import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { QueryState } from "@/components/QueryState/QueryState";
 import { SegmentedControl } from "@/components/SegmentedControl/SegmentedControl";
+import { SkeletonCards } from "@/components/Skeleton/Skeleton";
 import { SPORT_COLORS } from "@/components/SportBadge/SportBadge";
 import { StatCard } from "@/components/StatCard/StatCard";
 import { useI18n } from "@/i18n/I18nProvider";
 import { formatMoney, formatNumber, formatShortDay } from "@/lib/format";
 
 import { AttentionList } from "./AttentionList";
+import { TodayCard } from "./TodayCard";
 
 const PERIODS = ["7", "30", "90"] as const;
 type Period = (typeof PERIODS)[number];
@@ -46,9 +48,16 @@ export function DashboardPage() {
           />
         }
       />
-      <QueryState isLoading={query.isLoading} error={query.data ? null : query.error} onRetry={() => void query.refetch()}>
-        {query.data && <DashboardContent data={query.data} />}
-      </QueryState>
+      <div className="flex flex-col gap-6">
+        <TodayCard />
+        {query.isLoading ? (
+          <SkeletonCards />
+        ) : (
+          <QueryState isLoading={false} error={query.data ? null : query.error} onRetry={() => void query.refetch()}>
+            {query.data && <DashboardContent data={query.data} />}
+          </QueryState>
+        )}
+      </div>
     </>
   );
 }

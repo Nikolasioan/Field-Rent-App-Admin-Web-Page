@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 
 import { venuesApi } from "@/api/endpoints/venues";
 import type { VenueItem } from "@/api/types";
@@ -7,14 +6,15 @@ import { Badge } from "@/components/Badge/Badge";
 import { Banner } from "@/components/Banner/Banner";
 import { Button } from "@/components/Button/Button";
 import type { Column } from "@/components/DataTable/DataTable";
+import { FilterSelect } from "@/components/FilterSelect/FilterSelect";
 import { ListView } from "@/components/ListView/ListView";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { SearchInput } from "@/components/SearchInput/SearchInput";
-import { Select } from "@/components/Select/Select";
 import { SportBadge } from "@/components/SportBadge/SportBadge";
 import { Stars } from "@/components/Stars/Stars";
 import { useListParams } from "@/hooks/useListParams";
 import { SPORTS, useOptions } from "@/hooks/useOptions";
+import { useLinkedFilterChips } from "@/hooks/useLinkedFilterChips";
 import { useI18n } from "@/i18n/I18nProvider";
 import { formatDate, formatNumber } from "@/lib/format";
 import { venueStatus, venueStatusTone } from "@/lib/status";
@@ -23,9 +23,9 @@ const FILTERS = ["q", "status", "sport", "owner_id", "sort"] as const;
 
 export function VenuesPage() {
   const { t, locale, label } = useI18n();
-  const navigate = useNavigate();
   const options = useOptions();
   const list = useListParams(FILTERS);
+  const chips = useLinkedFilterChips(list.values, list.set);
 
   const query = useQuery({
     queryKey: ["venues", list.query],
@@ -130,31 +130,34 @@ export function VenuesPage() {
         />
       )}
       <ListView
+        search={
+          <SearchInput
+            value={list.values.q}
+            onChange={(value) => list.set("q", value)}
+            placeholder={t("venues.search")}
+          />
+        }
+        chips={chips}
         toolbar={
           <>
-            <SearchInput
-              value={list.values.q}
-              onChange={(value) => list.set("q", value)}
-              placeholder={t("venues.search")}
-              className="min-w-60 flex-1"
-            />
-            <Select
+            <FilterSelect
               label={t("users.status")}
               value={list.values.status}
               onChange={(value) => list.set("status", value)}
               options={options("venueStatus", ["visible", "hidden", "suspended", "to_check"])}
             />
-            <Select
+            <FilterSelect
               label={t("common.sport")}
               value={list.values.sport}
               onChange={(value) => list.set("sport", value)}
               options={options("sport", SPORTS)}
             />
-            <Select
+            <FilterSelect
               label={t("users.sort")}
               value={list.values.sort || "newest"}
               onChange={(value) => list.set("sort", value === "newest" ? "" : value)}
               options={options("venues.sort", ["newest", "name", "rating", "lowest_rating"], false)}
+              neutral="newest"
             />
           </>
         }
@@ -164,7 +167,7 @@ export function VenuesPage() {
         onRetry={() => void query.refetch()}
         columns={columns}
         rowKey={(venue) => venue.id}
-        onRowClick={(venue) => navigate(`/venues/${venue.id}`)}
+        rowHref={(venue) => `/venues/${venue.id}`}
         rowLabel={(venue) => venue.name}
         caption={t("venues.title")}
         onPage={list.setPage}

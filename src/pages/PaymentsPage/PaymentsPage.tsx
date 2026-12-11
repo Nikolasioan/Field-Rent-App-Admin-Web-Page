@@ -1,15 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 
 import { bookingsApi } from "@/api/endpoints/bookings";
 import type { PaymentItem } from "@/api/types";
 import { Badge } from "@/components/Badge/Badge";
 import type { Column } from "@/components/DataTable/DataTable";
-import { TextField } from "@/components/FormField/FormField";
+import { DateRangeFilter } from "@/components/DateRangeFilter/DateRangeFilter";
+import { FilterSelect } from "@/components/FilterSelect/FilterSelect";
 import { ListView } from "@/components/ListView/ListView";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { SearchInput } from "@/components/SearchInput/SearchInput";
-import { Select } from "@/components/Select/Select";
 import { useListParams } from "@/hooks/useListParams";
 import { useOptions } from "@/hooks/useOptions";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -20,7 +19,6 @@ const FILTERS = ["q", "state", "date_from", "date_to"] as const;
 
 export function PaymentsPage() {
   const { t, locale, label } = useI18n();
-  const navigate = useNavigate();
   const options = useOptions();
   const list = useListParams(FILTERS);
 
@@ -84,15 +82,16 @@ export function PaymentsPage() {
     <>
       <PageHeader title={t("payments.title")} subtitle={t("payments.subtitle")} />
       <ListView
+        search={
+          <SearchInput
+            value={list.values.q}
+            onChange={(value) => list.set("q", value)}
+            placeholder={t("payments.search")}
+          />
+        }
         toolbar={
           <>
-            <SearchInput
-              value={list.values.q}
-              onChange={(value) => list.set("q", value)}
-              placeholder={t("payments.search")}
-              className="min-w-60 flex-1"
-            />
-            <Select
+            <FilterSelect
               label={t("payments.state")}
               value={list.values.state}
               onChange={(value) => list.set("state", value)}
@@ -105,20 +104,11 @@ export function PaymentsPage() {
                 "partially_refunded",
               ])}
             />
-            <TextField
-              type="date"
-              label={t("bookings.dateFrom")}
-              value={list.values.date_from}
-              onChange={(event) => list.set("date_from", event.target.value)}
-              wrapperClassName="w-40"
-            />
-            <TextField
-              type="date"
-              label={t("bookings.dateTo")}
-              value={list.values.date_to}
-              min={list.values.date_from || undefined}
-              onChange={(event) => list.set("date_to", event.target.value)}
-              wrapperClassName="w-40"
+            <DateRangeFilter
+              label={t("common.date")}
+              from={list.values.date_from}
+              to={list.values.date_to}
+              onChange={(from, to) => list.setMany({ date_from: from, date_to: to })}
             />
           </>
         }
@@ -128,7 +118,7 @@ export function PaymentsPage() {
         onRetry={() => void query.refetch()}
         columns={columns}
         rowKey={(payment) => payment.id}
-        onRowClick={(payment) => navigate(`/bookings/${payment.booking_id}`)}
+        rowHref={(payment) => `/bookings/${payment.booking_id}`}
         rowLabel={(payment) => payment.booking_reference}
         caption={t("payments.title")}
         onPage={list.setPage}

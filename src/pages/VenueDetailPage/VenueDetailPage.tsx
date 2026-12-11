@@ -8,6 +8,7 @@ import { useSession } from "@/auth/SessionProvider";
 import { useAdminAction } from "@/auth/useAdminAction";
 import { ActionDialog } from "@/components/ActionDialog/ActionDialog";
 import { AuditLink } from "@/components/AuditLink/AuditLink";
+import { Avatar } from "@/components/Avatar/Avatar";
 import { Badge } from "@/components/Badge/Badge";
 import { Banner } from "@/components/Banner/Banner";
 import { Button, ButtonLink } from "@/components/Button/Button";
@@ -66,6 +67,7 @@ function VenueView({ venue }: { venue: VenueDetail }) {
     <>
       <PageHeader
         back={{ to: "/venues", label: t("venues.title") }}
+        leading={<Avatar name={venue.name} size="lg" square />}
         title={venue.name}
         subtitle={`${venue.address}, ${venue.city}`}
         meta={

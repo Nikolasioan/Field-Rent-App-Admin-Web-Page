@@ -7,12 +7,13 @@ import { useSession } from "@/auth/SessionProvider";
 import { useAdminAction } from "@/auth/useAdminAction";
 import { ActionDialog } from "@/components/ActionDialog/ActionDialog";
 import { Checkbox } from "@/components/Checkbox/Checkbox";
+import { FilterSelect } from "@/components/FilterSelect/FilterSelect";
 import { ListView } from "@/components/ListView/ListView";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { SearchInput } from "@/components/SearchInput/SearchInput";
-import { Select } from "@/components/Select/Select";
 import { useListParams } from "@/hooks/useListParams";
 import { useOptions } from "@/hooks/useOptions";
+import { useLinkedFilterChips } from "@/hooks/useLinkedFilterChips";
 import { useI18n } from "@/i18n/I18nProvider";
 
 import { ReviewCard } from "./ReviewCard";
@@ -26,6 +27,7 @@ export function ReviewsPage() {
   const options = useOptions();
   const run = useAdminAction();
   const list = useListParams(FILTERS, 20);
+  const chips = useLinkedFilterChips(list.values, list.set);
   const [pending, setPending] = useState<Pending>(null);
   const [notify, setNotify] = useState(true);
 
@@ -45,15 +47,17 @@ export function ReviewsPage() {
     <>
       <PageHeader title={t("reviews.title")} subtitle={t("reviews.subtitle")} />
       <ListView
+        search={
+          <SearchInput
+            value={list.values.q}
+            onChange={(value) => list.set("q", value)}
+            placeholder={t("reviews.search")}
+          />
+        }
+        chips={chips}
         toolbar={
           <>
-            <SearchInput
-              value={list.values.q}
-              onChange={(value) => list.set("q", value)}
-              placeholder={t("reviews.search")}
-              className="min-w-60 flex-1"
-            />
-            <Select
+            <FilterSelect
               label={t("reviews.ratingMax")}
               value={list.values.rating_max}
               onChange={(value) => list.set("rating_max", value)}
@@ -62,7 +66,7 @@ export function ReviewsPage() {
                 ...[1, 2, 3, 4].map((n) => ({ value: String(n), label: t("reviews.atMost", { n }) })),
               ]}
             />
-            <Select
+            <FilterSelect
               label={t("reviews.ownerReply")}
               value={list.values.has_reply}
               onChange={(value) => list.set("has_reply", value)}
@@ -72,11 +76,12 @@ export function ReviewsPage() {
                 { value: "false", label: t("reviews.withoutReply") },
               ]}
             />
-            <Select
+            <FilterSelect
               label={t("users.sort")}
               value={list.values.sort || "newest"}
               onChange={(value) => list.set("sort", value === "newest" ? "" : value)}
               options={options("reviews.sort", ["newest", "lowest"], false)}
+              neutral="newest"
             />
           </>
         }

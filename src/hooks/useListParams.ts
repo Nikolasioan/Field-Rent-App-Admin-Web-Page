@@ -35,6 +35,24 @@ export function useListParams<K extends string>(keys: readonly K[], pageSize = 2
     [setParams],
   );
 
+  /** Change several filters at once (a date range), as one history entry. */
+  const setMany = useCallback(
+    (changes: Partial<Record<K, string>>) =>
+      setParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+          for (const [key, value] of Object.entries(changes) as [K, string][]) {
+            if (value) next.set(key, value);
+            else next.delete(key);
+          }
+          next.delete("page");
+          return next;
+        },
+        { replace: true },
+      ),
+    [setParams],
+  );
+
   const setPage = useCallback(
     (value: number) =>
       setParams((current) => {
@@ -51,5 +69,5 @@ export function useListParams<K extends string>(keys: readonly K[], pageSize = 2
   const active = keys.some((key) => key !== "sort" && values[key] !== "");
   const query: Query = { ...values, page, page_size: pageSize };
 
-  return { values, page, pageSize, set, setPage, clear, active, query };
+  return { values, page, pageSize, set, setMany, setPage, clear, active, query };
 }

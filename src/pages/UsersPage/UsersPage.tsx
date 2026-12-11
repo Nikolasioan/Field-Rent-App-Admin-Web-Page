@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 
 import { usersApi } from "@/api/endpoints/users";
 import type { UserItem } from "@/api/types";
+import { Avatar } from "@/components/Avatar/Avatar";
 import { Badge } from "@/components/Badge/Badge";
 import type { Column } from "@/components/DataTable/DataTable";
+import { FilterSelect } from "@/components/FilterSelect/FilterSelect";
 import { ListView } from "@/components/ListView/ListView";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { SearchInput } from "@/components/SearchInput/SearchInput";
-import { Select } from "@/components/Select/Select";
 import { useListParams } from "@/hooks/useListParams";
 import { useOptions } from "@/hooks/useOptions";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -19,7 +19,6 @@ const FILTERS = ["q", "role", "status", "sort"] as const;
 
 export function UsersPage() {
   const { t, locale, label } = useI18n();
-  const navigate = useNavigate();
   const options = useOptions();
   const list = useListParams(FILTERS);
 
@@ -34,9 +33,12 @@ export function UsersPage() {
       key: "name",
       header: t("users.name"),
       cell: (user) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium">{user.full_name}</p>
-          <p className="truncate text-xs text-fg-muted">{user.email}</p>
+        <div className="flex min-w-0 items-center gap-3">
+          <Avatar name={user.full_name} size="sm" />
+          <div className="min-w-0">
+            <p className="truncate font-medium">{user.full_name}</p>
+            <p className="truncate text-xs text-fg-muted">{user.email}</p>
+          </div>
         </div>
       ),
     },
@@ -59,31 +61,33 @@ export function UsersPage() {
     <>
       <PageHeader title={t("users.title")} subtitle={t("users.subtitle")} />
       <ListView
+        search={
+          <SearchInput
+            value={list.values.q}
+            onChange={(value) => list.set("q", value)}
+            placeholder={t("users.search")}
+          />
+        }
         toolbar={
           <>
-            <SearchInput
-              value={list.values.q}
-              onChange={(value) => list.set("q", value)}
-              placeholder={t("users.search")}
-              className="min-w-60 flex-1"
-            />
-            <Select
+            <FilterSelect
               label={t("users.role")}
               value={list.values.role}
               onChange={(value) => list.set("role", value)}
               options={options("userRole", ["player", "owner"])}
             />
-            <Select
+            <FilterSelect
               label={t("users.status")}
               value={list.values.status}
               onChange={(value) => list.set("status", value)}
               options={options("userStatus", ["active", "suspended", "unverified", "deleted"])}
             />
-            <Select
+            <FilterSelect
               label={t("users.sort")}
               value={list.values.sort || "newest"}
               onChange={(value) => list.set("sort", value === "newest" ? "" : value)}
               options={options("users.sort", ["newest", "oldest", "last_sign_in", "name"], false)}
+              neutral="newest"
             />
           </>
         }
@@ -93,7 +97,7 @@ export function UsersPage() {
         onRetry={() => void query.refetch()}
         columns={columns}
         rowKey={(user) => user.id}
-        onRowClick={(user) => navigate(`/users/${user.id}`)}
+        rowHref={(user) => `/users/${user.id}`}
         rowLabel={(user) => user.full_name}
         caption={t("users.title")}
         onPage={list.setPage}

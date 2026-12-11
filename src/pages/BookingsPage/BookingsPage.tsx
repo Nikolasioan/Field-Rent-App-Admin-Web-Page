@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 
 import { bookingsApi } from "@/api/endpoints/bookings";
 import { useBookingColumns } from "@/components/BookingTable/useBookingColumns";
-import { TextField } from "@/components/FormField/FormField";
+import { DateRangeFilter } from "@/components/DateRangeFilter/DateRangeFilter";
+import { FilterSelect } from "@/components/FilterSelect/FilterSelect";
 import { ListView } from "@/components/ListView/ListView";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { SearchInput } from "@/components/SearchInput/SearchInput";
-import { Select } from "@/components/Select/Select";
 import { useListParams } from "@/hooks/useListParams";
 import { useOptions } from "@/hooks/useOptions";
+import { useLinkedFilterChips } from "@/hooks/useLinkedFilterChips";
 import { useI18n } from "@/i18n/I18nProvider";
 
 const FILTERS = [
@@ -26,9 +26,9 @@ const FILTERS = [
 
 export function BookingsPage() {
   const { t } = useI18n();
-  const navigate = useNavigate();
   const options = useOptions();
   const list = useListParams(FILTERS);
+  const chips = useLinkedFilterChips(list.values, list.set);
   const columns = useBookingColumns();
 
   const query = useQuery({
@@ -41,52 +41,45 @@ export function BookingsPage() {
     <>
       <PageHeader title={t("bookings.title")} subtitle={t("bookings.subtitle")} />
       <ListView
+        search={
+          <SearchInput
+            value={list.values.q}
+            onChange={(value) => list.set("q", value)}
+            placeholder={t("bookings.search")}
+          />
+        }
+        chips={chips}
         toolbar={
           <>
-            <SearchInput
-              value={list.values.q}
-              onChange={(value) => list.set("q", value)}
-              placeholder={t("bookings.search")}
-              className="min-w-full flex-1 md:min-w-72"
-            />
-            <Select
+            <FilterSelect
               label={t("bookings.status")}
               value={list.values.status}
               onChange={(value) => list.set("status", value)}
               options={options("bookingStatus", ["pending_payment", "confirmed", "cancelled", "expired"])}
             />
-            <Select
+            <FilterSelect
               label={t("bookings.payment")}
               value={list.values.payment_status}
               onChange={(value) => list.set("payment_status", value)}
               options={options("paymentStatus", ["unpaid", "paid", "refunded"])}
             />
-            <Select
+            <FilterSelect
               label={t("bookings.method")}
               value={list.values.payment_method}
               onChange={(value) => list.set("payment_method", value)}
               options={options("paymentMethod", ["online", "on_site"])}
             />
-            <Select
+            <FilterSelect
               label={t("bookings.source")}
               value={list.values.source}
               onChange={(value) => list.set("source", value)}
               options={options("source", ["app", "phone", "walk_in"])}
             />
-            <TextField
-              type="date"
-              label={t("bookings.dateFrom")}
-              value={list.values.date_from}
-              onChange={(event) => list.set("date_from", event.target.value)}
-              wrapperClassName="w-40"
-            />
-            <TextField
-              type="date"
-              label={t("bookings.dateTo")}
-              value={list.values.date_to}
-              min={list.values.date_from || undefined}
-              onChange={(event) => list.set("date_to", event.target.value)}
-              wrapperClassName="w-40"
+            <DateRangeFilter
+              label={t("bookings.when")}
+              from={list.values.date_from}
+              to={list.values.date_to}
+              onChange={(from, to) => list.setMany({ date_from: from, date_to: to })} future
             />
           </>
         }
@@ -96,7 +89,7 @@ export function BookingsPage() {
         onRetry={() => void query.refetch()}
         columns={columns}
         rowKey={(booking) => booking.id}
-        onRowClick={(booking) => navigate(`/bookings/${booking.id}`)}
+        rowHref={(booking) => `/bookings/${booking.id}`}
         rowLabel={(booking) => booking.reference}
         caption={t("bookings.title")}
         onPage={list.setPage}

@@ -20,6 +20,7 @@ import {
   uuid,
   venues,
 } from "./data";
+import { growth } from "./growth";
 
 type Body = Record<string, unknown>;
 type Query = URLSearchParams;
@@ -262,6 +263,8 @@ function route(method: string, path: string, query: Query, body: Body): unknown 
   switch (area) {
     case "dashboard":
       return dashboard(Number(query.get("days")) || 30);
+    case "growth":
+      return growth(Number(query.get("days")) || 30);
 
     case "users": {
       if (!id) {

@@ -9,9 +9,11 @@ interface PageHeaderProps {
   actions?: ReactNode;
   back?: { to: string; label: string };
   meta?: ReactNode;
+  /** An avatar or logo before the title (a person's or venue's page). */
+  leading?: ReactNode;
 }
 
-export function PageHeader({ title, subtitle, actions, back, meta }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, actions, back, meta, leading }: PageHeaderProps) {
   return (
     <header className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
@@ -21,8 +23,13 @@ export function PageHeader({ title, subtitle, actions, back, meta }: PageHeaderP
             {back.label}
           </Link>
         )}
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-fg md:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-fg-muted">{subtitle}</p>}
+        <div className="flex items-center gap-4">
+          {leading}
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-fg md:text-3xl">{title}</h1>
+            {subtitle && <p className="mt-1 truncate text-sm text-fg-muted">{subtitle}</p>}
+          </div>
+        </div>
         {meta && <div className="mt-3 flex flex-wrap items-center gap-2">{meta}</div>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

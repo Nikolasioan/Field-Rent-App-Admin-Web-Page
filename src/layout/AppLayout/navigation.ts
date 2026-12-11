@@ -16,7 +16,13 @@ export interface NavGroup {
 
 /** The sidebar. Items the signed-in role can't use aren't shown (the API refuses them anyway). */
 export const NAVIGATION: NavGroup[] = [
-  { label: "nav.overview", items: [{ to: "/", label: "nav.dashboard", icon: "dashboard", permission: "view" }] },
+  {
+    label: "nav.overview",
+    items: [
+      { to: "/", label: "nav.dashboard", icon: "dashboard", permission: "view" },
+      { to: "/growth", label: "nav.growth", icon: "growth", permission: "view" },
+    ],
+  },
   {
     label: "nav.people",
     items: [
