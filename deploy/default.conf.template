@@ -1,0 +1,59 @@
+# SportSpot admin console. Rendered by the nginx image at start-up: ${API_UPSTREAM} and
+# ${API_MEDIA_ORIGIN} come from the container's environment.
+#
+# The console and its API share one origin: the browser only ever talks to this server, which serves
+# the app and forwards /api/v1/admin/ (and nothing else) to the API. No CORS, and the session cookie
+# can be SameSite=Strict and __Host- prefixed.
+
+server_tokens off;
+
+# Only requests for this host name are served (set SERVER_NAME); anything else is closed.
+server {
+    listen 8080 default_server;
+    return 444;
+}
+
+server {
+    listen 8080;
+    server_name ${SERVER_NAME};
+
+    root /usr/share/nginx/html;
+    client_max_body_size 16k;
+
+    # Security headers: see security-headers.conf (included in each location).
+    include /etc/nginx/conf.d/snippets/security-headers.conf;
+
+    location /api/v1/admin/ {
+        proxy_pass ${API_UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        # The API reads the client address from here (configure it to trust only this proxy).
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Connection "";
+        proxy_read_timeout 30s;
+        proxy_buffering on;
+        add_header Cache-Control "no-store" always;
+        include /etc/nginx/conf.d/snippets/security-headers.conf;
+    }
+
+    # Nothing else under /api reaches the API from here.
+    location /api/ {
+        return 404;
+    }
+
+    # Hashed file names: safe to cache for a year.
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        include /etc/nginx/conf.d/snippets/security-headers.conf;
+    }
+
+    # The app: every other path is a page of the single-page app. Never cached, so a release is
+    # picked up at once.
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/conf.d/snippets/security-headers.conf;
+    }
+}
