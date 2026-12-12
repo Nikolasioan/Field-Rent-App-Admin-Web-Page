@@ -152,7 +152,6 @@ function Search({ onClose }: { onClose: () => void }) {
           aria-activedescendant={results[selected] ? `search-${results[selected].key}` : undefined}
           maxLength={100}
           className="h-14 w-full bg-transparent text-base outline-none placeholder:text-fg-subtle"
-          style={{ outline: "none" }}
         />
         {searching && query.isFetching && <Spinner className="size-4" />}
         <kbd className="hidden rounded-md bg-surface-muted px-1.5 py-0.5 text-xs text-fg-muted sm:block">Esc</kbd>

@@ -103,9 +103,12 @@ body {
   font-feature-settings: "tnum" 1, "cv11" 1;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* In the base layer, so a component's own focus style (inputs use a ring) can replace it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 /* Chalk lines: faint pitch markings on the Night gradient (sign-in panel, sidebar). */

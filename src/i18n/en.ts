@@ -576,6 +576,7 @@ export const en = {
   "dashboard.today": "Today",
   "users.person": "Person",
   "common.date": "Date",
+  "bookings.slot": "1 slot",
 } as const;
 
 export type MessageKey = keyof typeof en;

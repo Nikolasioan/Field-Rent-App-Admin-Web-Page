@@ -15,6 +15,8 @@ interface SessionContextValue {
   /** After the second sign-in step. */
   start: (session: AdminSession) => void;
   signOut: () => Promise<void>;
+  /** End the session because it timed out (idle or too old): the sign-in page says so. */
+  expire: () => Promise<void>;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -80,6 +82,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [clear]);
 
+  const expire = useCallback(async () => {
+    try {
+      await authApi.logout();
+    } catch {
+      // Already ended on the server: nothing to undo.
+    } finally {
+      clear("expired");
+    }
+  }, [clear]);
+
   const value = useMemo<SessionContextValue>(
     () => ({
       session,
@@ -88,8 +100,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       can: (permission) => session?.permissions.includes(permission) ?? false,
       start,
       signOut,
+      expire,
     }),
-    [session, query.isLoading, signedOutReason, start, signOut],
+    [session, query.isLoading, signedOutReason, start, signOut, expire],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

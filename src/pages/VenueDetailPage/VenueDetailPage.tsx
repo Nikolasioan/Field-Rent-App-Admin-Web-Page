@@ -22,6 +22,7 @@ import { StatGrid } from "@/components/StatGrid/StatGrid";
 import { Stars } from "@/components/Stars/Stars";
 import { useI18n } from "@/i18n/I18nProvider";
 import { formatDate, formatDateTime, formatMoney, formatNumber } from "@/lib/format";
+import { safeExternalUrl } from "@/lib/safeUrl";
 import { venueStatus, venueStatusTone } from "@/lib/status";
 
 import { FieldList } from "./FieldList";
@@ -52,6 +53,7 @@ function VenueView({ venue }: { venue: VenueDetail }) {
   const [makeVisible, setMakeVisible] = useState(true);
 
   const status = venueStatus(venue);
+  const website = safeExternalUrl(venue.website);
   const manage = can("manage_venues");
   const invalidate = [["venue", venue.id], ["venues"], ["dashboard"]];
   const money = (cents: number) => formatMoney(cents, venue.currency, locale);
@@ -216,11 +218,13 @@ function VenueView({ venue }: { venue: VenueDetail }) {
                   { label: t("venues.phone"), value: venue.phone },
                   {
                     label: t("venues.website"),
-                    value: venue.website ? (
-                      <a href={venue.website} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                        {venue.website.replace(/^https?:\/\//, "")}
+                    value: website ? (
+                      <a href={website} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                        {website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                       </a>
-                    ) : null,
+                    ) : (
+                      venue.website
+                    ),
                   },
                   {
                     label: t("venues.address"),

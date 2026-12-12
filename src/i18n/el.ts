@@ -578,4 +578,5 @@ export const el: Messages = {
   "dashboard.today": "Σήμερα",
   "users.person": "Άτομο",
   "common.date": "Ημερομηνία",
+  "bookings.slot": "1 διάστημα",
 };

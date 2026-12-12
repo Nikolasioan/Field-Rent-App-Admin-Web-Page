@@ -111,7 +111,7 @@ function BookingView({ booking }: { booking: BookingDetail }) {
                     <>
                       <span className="block">{formatTimeRange(booking.start_at, booking.end_at, locale, booking.timezone)}</span>
                       <span className="text-xs text-fg-muted">
-                        {booking.timezone} · {t("bookings.slots", { n: booking.slot_count })}
+                        {booking.timezone} · {t(booking.slot_count === 1 ? "bookings.slot" : "bookings.slots", { n: booking.slot_count })}
                       </span>
                     </>
                   ),

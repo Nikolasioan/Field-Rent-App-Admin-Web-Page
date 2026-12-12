@@ -27,7 +27,7 @@ export function SkeletonRows({ rows = 8 }: { rows?: number }) {
 /** Placeholder for a page of cards (dashboard, growth). */
 export function SkeletonCards({ cards = 4 }: { cards?: number }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" role="status" aria-busy="true">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" role="status" aria-busy="true">
       {Array.from({ length: cards }, (_, i) => (
         <div key={i} className="space-y-3 rounded-2xl bg-surface p-5 ring-1 ring-line">
           <Skeleton className="h-3.5 w-1/2" />

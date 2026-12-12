@@ -72,7 +72,7 @@ function DashboardContent({ data }: { data: Dashboard }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
           label={t("dashboard.bookedValue")}
           value={money(data.bookings.booked_value_cents.current)}
@@ -168,7 +168,7 @@ function DashboardContent({ data }: { data: Dashboard }) {
         </Card>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
           label={t("dashboard.cancelled")}
           value={number(data.bookings.cancelled.current)}
@@ -192,7 +192,7 @@ function DashboardContent({ data }: { data: Dashboard }) {
       </div>
 
       <Card title={t("dashboard.platform")}>
-        <dl className="grid gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
           {[
             [t("nav.users"), data.users.total],
             [t("dashboard.players"), data.users.players],

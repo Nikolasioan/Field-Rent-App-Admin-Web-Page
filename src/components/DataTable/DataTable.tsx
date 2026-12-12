@@ -101,7 +101,7 @@ export function DataTable<T>({ columns, rows, rowKey, rowHref, onRowClick, rowLa
                 )}
               >
                 {index === 0 && rowHref ? (
-                  <Link to={rowHref(row)} className="block outline-none focus-visible:underline">
+                  <Link to={rowHref(row)} className="-m-1 block rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-accent">
                     {column.cell(row)}
                   </Link>
                 ) : (

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router";
 
 import { Icon } from "@/components/Icon/Icon";
 import { Logo } from "@/components/Logo/Logo";
+import { useSessionTimeout } from "@/auth/useSessionTimeout";
 import { useI18n } from "@/i18n/I18nProvider";
 import { CommandPalette } from "@/layout/CommandPalette/CommandPalette";
 import { cn } from "@/lib/cn";
@@ -18,6 +19,7 @@ export function AppLayout() {
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const main = useRef<HTMLElement>(null);
+  useSessionTimeout();
 
   // A new page starts at the top, and screen readers land on its content.
   useEffect(() => {

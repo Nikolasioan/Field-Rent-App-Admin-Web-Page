@@ -434,7 +434,7 @@ let auditId = 1;
 export function addAudit(entry: Partial<AuditEntry> & { action: string }, at = NOW, admin = admins[0]!): AuditEntry {
   const full: AuditEntry = {
     id: auditId++,
-    created_at: iso(at),
+    created_at: iso(Math.min(at, NOW - 60_000)),
     admin_id: admin.id,
     admin_email: admin.email,
     target_type: null,

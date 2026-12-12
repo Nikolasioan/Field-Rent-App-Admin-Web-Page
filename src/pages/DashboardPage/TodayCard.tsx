@@ -32,7 +32,7 @@ export function TodayCard() {
   return (
     <section
       aria-labelledby="dashboard-today"
-      className="flex flex-col gap-4 rounded-2xl bg-night-deep p-5 text-white lg:flex-row lg:items-center"
+      className="flex flex-col gap-4 rounded-2xl bg-night-deep p-5 text-white ring-1 ring-white/10 lg:flex-row lg:items-center"
     >
       <h2 id="dashboard-today" className="flex items-center gap-2 text-sm font-semibold text-white/70 lg:w-28">
         <span className="size-2 rounded-full bg-volt" aria-hidden="true" />

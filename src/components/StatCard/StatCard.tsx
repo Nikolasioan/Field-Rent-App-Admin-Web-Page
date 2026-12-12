@@ -18,9 +18,9 @@ export function StatCard({ label, value, change, footnote }: StatCardProps) {
   const delta = change ? percentChange(change.current, change.previous) : null;
   const good = delta === null || delta === 0 ? null : (delta > 0) === (change?.higherIsBetter ?? true);
   return (
-    <div className="flex flex-col gap-2 rounded-2xl bg-surface p-5 ring-1 ring-line">
+    <div className="flex min-w-0 flex-col gap-2 rounded-2xl bg-surface p-4 ring-1 ring-line sm:p-5">
       <p className="text-sm font-medium text-fg-muted">{label}</p>
-      <p className="font-display text-3xl font-extrabold tracking-tight tabular-nums text-fg">{value}</p>
+      <p className="truncate font-display text-2xl font-extrabold tracking-tight tabular-nums text-fg sm:text-3xl">{value}</p>
       {change && (
         <p className="flex flex-wrap items-center gap-1.5 text-xs text-fg-subtle">
           {delta !== null && delta !== 0 && (

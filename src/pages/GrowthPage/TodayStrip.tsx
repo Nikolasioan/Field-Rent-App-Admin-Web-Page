@@ -18,7 +18,7 @@ const TILES: { key: keyof DayNumbers; label: MessageKey; money?: boolean }[] = [
 export function TodayStrip({ today, yesterday, currency }: { today: DayNumbers; yesterday: DayNumbers; currency: string }) {
   const { t, locale } = useI18n();
   return (
-    <section aria-labelledby="growth-today" className="rounded-2xl bg-night-deep p-5 text-white shadow-sm">
+    <section aria-labelledby="growth-today" className="rounded-2xl bg-night-deep p-5 text-white shadow-sm ring-1 ring-white/10">
       <h2 id="growth-today" className="mb-4 flex items-center gap-2 text-sm font-semibold text-white/70">
         <span className="relative flex size-2">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-volt opacity-60 motion-reduce:hidden" />

@@ -7,7 +7,7 @@ export function DemoBanner() {
   const { locale } = useI18n();
   const el = locale === "el";
   return (
-    <div className="pointer-events-none fixed right-3 top-3 z-50 max-w-xs rounded-xl bg-volt px-3 py-2 text-xs font-medium text-night shadow-lg lg:top-auto lg:bottom-4">
+    <div className="pointer-events-none fixed bottom-3 right-3 z-50 max-w-60 rounded-xl bg-volt/95 px-3 py-2 text-xs font-medium text-night shadow-lg sm:max-w-xs lg:bottom-4">
       <p className="font-bold">{el ? "Προεπισκόπηση με δείγμα δεδομένων" : "Preview with sample data"}</p>
       <p>
         {session
